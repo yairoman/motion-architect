@@ -53,7 +53,7 @@ Todo corre **en tu computadora**: el render, el análisis de videos y el preview
 **Requisitos:** macOS o Linux, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp y Python 3. El instalador revisa todo y, en macOS, ofrece instalar con Homebrew lo que falte.
 
 ```bash
-git clone https://github.com/Hainrixz/motion-architect.git
+git clone https://github.com/soyenriquerocha/motion-architect.git
 cd motion-architect
 ./install.sh
 ```
@@ -169,7 +169,7 @@ Motion Architect es **MIT**. Los componentes open source incluidos están listad
 
 ---
 
-<p align="center"><sub>Hecho por <a href="https://github.com/Hainrixz">Enrique Rocha</a> · Tododeia</sub></p>
+<p align="center"><sub>Hecho por <a href="https://github.com/soyenriquerocha">Enrique Rocha</a> · Tododeia</sub></p>
 
 <!-- marca-agua:inicio -->
 

@@ -33,7 +33,7 @@ Everything runs **locally**: rendering, video analysis and preview. Nothing gets
 Requirements: macOS or Linux, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp, Python 3. The installer checks everything and offers Homebrew installs on macOS.
 
 ```bash
-git clone https://github.com/Hainrixz/motion-architect.git
+git clone https://github.com/soyenriquerocha/motion-architect.git
 cd motion-architect
 ./install.sh          # --yes for no prompts
 ```

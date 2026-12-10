@@ -1,6 +1,6 @@
 {
   "name": "motion-architect",
-  "owner": { "name": "Enrique Rocha", "url": "https://github.com/Hainrixz" },
+  "owner": { "name": "Enrique Rocha", "url": "https://github.com/soyenriquerocha" },
   "metadata": { "description": "Motion Architect: motion graphics con Claude + Remotion." },
   "plugins": [
     {
