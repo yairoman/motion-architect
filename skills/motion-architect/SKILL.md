@@ -26,7 +26,14 @@ Busca la carpeta `studio/` con `package.json` que dependa de `remotion`:
 2. Si no, en `$MOTION_ARCHITECT_HOME/studio`.
 3. Si no, en `~/motion-architect/studio`.
 
-Si no existe, dile a la persona que corra `./install.sh` del repo y para ahí.
+Si no existe, dile a la persona que corra el instalador del repo (`./install.sh` en macOS/Linux, `.\install.ps1` en Windows) y para ahí.
+
+## Windows
+Los comandos de esta skill y de sus referencias están escritos para macOS/Linux. En Windows nativo:
+- Donde diga `python3`, usa `python` (o `py -3` si `python` no está en el PATH). `python3` no suele existir o es el alias vacío de Microsoft Store.
+- `~` es `%USERPROFILE%` y `$MOTION_ARCHITECT_HOME` es `$env:MOTION_ARCHITECT_HOME` en PowerShell. El instalador guarda esa variable cuando el repo no está en `~/motion-architect`.
+- No uses `/tmp`: los archivos temporales van en la carpeta de trabajo o en `studio/out/`.
+- Si tu shell es PowerShell y no Git Bash, cambia `cd a && b` por `cd a; b`, y usa las herramientas Glob y Grep en vez de `find`, `grep` y `head`.
 
 ## Flujo (siempre en este orden)
 

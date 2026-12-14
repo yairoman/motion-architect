@@ -3,9 +3,11 @@
 Ve videos de forma local: los descarga con yt-dlp si son URL, saca frames con ffmpeg (scene-aware) y trae los subtítulos si existen.
 
 ```bash
-python3 <skill-dir>/engine/vision/setup.py --check        # exit 0 = listo; 2 = falta ffmpeg/yt-dlp → ./install.sh
+python3 <skill-dir>/engine/vision/setup.py --check        # exit 0 = listo; 2 = falta ffmpeg/yt-dlp → ./install.sh (Windows: .\install.ps1)
 python3 <skill-dir>/engine/vision/analyze.py "<url-o-ruta>" --engine local
 ```
+
+En Windows el comando es `python` (o `py -3`), no `python3`.
 
 Después, **lee con Read las rutas de frames** que imprime el reporte. Así es como ves el video.
 
@@ -20,4 +22,4 @@ Después, **lee con Read las rutas de frames** que imprime el reporte. Así es c
 | `--question "..."` | Pregunta concreta que quieres responder con el video |
 
 ## Transcripción (opcional)
-Si el video no tiene subtítulos, el motor puede transcribir con Whisper si la persona configuró una llave en `~/.config/motion-architect/.env` (`GROQ_API_KEY=` u `OPENAI_API_KEY=`). Sin llave, usa `--no-whisper`: para analizar movimiento bastan los frames. Nunca pidas ni imprimas la llave; si la quieren configurar, diles en qué archivo va.
+Si el video no tiene subtítulos, el motor puede transcribir con Whisper si la persona configuró una llave en `~/.config/motion-architect/.env` (en Windows, `%USERPROFILE%\.config\motion-architect\.env`) (`GROQ_API_KEY=` u `OPENAI_API_KEY=`). Sin llave, usa `--no-whisper`: para analizar movimiento bastan los frames. Nunca pidas ni imprimas la llave; si la quieren configurar, diles en qué archivo va.

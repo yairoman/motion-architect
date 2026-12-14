@@ -30,12 +30,20 @@ Everything runs **locally**: rendering, video analysis and preview. Nothing gets
 
 ## Install
 
-Requirements: macOS or Linux, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp, Python 3. The installer checks everything and offers Homebrew installs on macOS.
+Requirements: macOS, Linux or Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp, Python 3. The installer checks everything and offers Homebrew installs on macOS.
 
 ```bash
 git clone https://github.com/soyenriquerocha/motion-architect.git
 cd motion-architect
 ./install.sh          # --yes for no prompts
+```
+
+On Windows, use PowerShell instead (the installer offers winget installs for anything missing):
+
+```powershell
+git clone https://github.com/soyenriquerocha/motion-architect.git
+cd motion-architect
+powershell -ExecutionPolicy Bypass -File .\install.ps1    # -Yes for no prompts
 ```
 
 Restart Claude Code afterwards. Optional: add `GROQ_API_KEY` or `OPENAI_API_KEY` to `~/.config/motion-architect/.env` to transcribe videos without captions.

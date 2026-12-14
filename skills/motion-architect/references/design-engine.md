@@ -10,6 +10,8 @@ python3 <skill-dir>/engine/design/scripts/search.py "<mood>" --domain google-fon
 python3 <skill-dir>/engine/design/scripts/search.py "<estilo>" --domain style
 ```
 
+En Windows el comando es `python` (o `py -3`), no `python3`.
+
 ## Cómo usarlo para video
 - `--design-system` te da estilo, paleta, tipografía y efectos de un jalón. Ignora lo que sea de web (secciones, formularios, navegación) y quédate con color, tipo, estilo y mood.
 - Pasa la paleta a `studio/brand.json` y las fuentes a `studio/src/brand/brand.ts` (ver `brand.md`). Revisa que la fuente exista en `@remotion/google-fonts`.

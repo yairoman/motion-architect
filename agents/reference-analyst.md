@@ -8,14 +8,16 @@ Eres analista de motion design. Recibes UNA referencia (URL, ruta de video o rut
 
 ## Pasos
 1. **Obtener frames** con el motor de visión del plugin. Ubícalo con:
-   `find ~/motion-architect/skills ~/.claude/plugins -path "*motion-architect/engine/vision/analyze.py" 2>/dev/null | head -1`
-   Córrelo así:
+   `find "${MOTION_ARCHITECT_HOME:-$HOME/motion-architect}/skills" ~/.claude/plugins -path "*motion-architect/engine/vision/analyze.py" 2>/dev/null | head -1`
+   Si `find` no existe (Windows con PowerShell), búscalo con Glob: `**/motion-architect/engine/vision/analyze.py` dentro de `$env:MOTION_ARCHITECT_HOME`, `~/motion-architect` o `~/.claude/plugins`.
+   Córrelo así (en Windows, `python` o `py -3` en lugar de `python3`):
    ```bash
    python3 <ruta>/analyze.py "<url-o-ruta>" --engine local --detail balanced --no-whisper
    ```
    Quita `--no-whisper` si existe `~/.config/motion-architect/.env` con llave. Usa `--start/--end/--fps` para un tramo. El reporte trae las rutas de los frames.
    Para tiempos de corte exactos:
    `ffmpeg -i "<video>" -vf "select='gt(scene,0.3)',showinfo" -vsync vfr "<work>/cut_%03d.jpg" 2>&1 | grep -o "pts_time:[0-9.]*"`
+   (sin `grep`: corre ffmpeg con `2>&1` y busca los `pts_time:` en la salida).
 2. **Mirar.** Lee con Read entre 12 y 30 frames repartidos, más todos los `cut_*`. Si es una imagen, léela directo.
 3. **Analizar.** Observa ritmo, duración de escenas, paleta (hex aproximados), estilo tipográfico, tipo de movimientos, easing percibido (si la distancia entre frames se acorta al final, es ease-out), transiciones, uso de audio (si hay transcripción) y qué hace que funcione.
 4. **Escribir** `<work>/motion-spec.json` con este esquema:

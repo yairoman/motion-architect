@@ -6,9 +6,9 @@ La persona puede pasar una URL (YouTube, Instagram, TikTok, X; lo que soporte yt
 1. Usa el **motor de visión** (`vision.md`): `python3 <skill-dir>/engine/vision/analyze.py "<url-o-ruta>" --engine local`. Lee con Read los frames que devuelve.
    - Para movimiento fino: `--detail token-burner` o acota con `--start 0:05 --end 0:12 --fps 6`.
    - Sin llave de transcripción: `--no-whisper`.
-2. Para medir cortes exactos también puedes usar ffmpeg:
+2. Para medir cortes exactos también puedes usar ffmpeg (desde `studio/`, para que los frames caigan en `out/`, que está en .gitignore):
    ```bash
-   ffmpeg -i ref.mp4 -vf "select='gt(scene,0.3)',showinfo" -vsync vfr /tmp/cut_%03d.jpg 2>&1 | grep -o "pts_time:[0-9.]*"
+   ffmpeg -i ref.mp4 -vf "select='gt(scene,0.3)',showinfo" -vsync vfr out/cut_%03d.jpg 2>&1 | grep -o "pts_time:[0-9.]*"
    ```
 3. Si hay varios videos, despacha el subagente `reference-analyst` (uno por video, en paralelo).
 

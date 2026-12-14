@@ -50,13 +50,23 @@ Todo corre **en tu computadora**: el render, el análisis de videos y el preview
 
 ## Instalación
 
-**Requisitos:** macOS o Linux, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp y Python 3. El instalador revisa todo y, en macOS, ofrece instalar con Homebrew lo que falte.
+**Requisitos:** macOS, Linux o Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp y Python 3. El instalador revisa todo y, en macOS, ofrece instalar con Homebrew lo que falte.
 
 ```bash
 git clone https://github.com/soyenriquerocha/motion-architect.git
 cd motion-architect
 ./install.sh
 ```
+
+**Windows** (PowerShell; el instalador ofrece instalar con winget lo que falte):
+
+```powershell
+git clone https://github.com/soyenriquerocha/motion-architect.git
+cd motion-architect
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Con `-Yes` no pregunta nada y con `-NoSkills` solo prepara dependencias y estudio. Si clonas fuera de `%USERPROFILE%\motion-architect`, el instalador guarda la ruta en la variable de usuario `MOTION_ARCHITECT_HOME`. Al terminar, abre una terminal nueva para que tome el PATH actualizado.
 
 Eso es todo. El instalador revisa lo que falta, prepara el estudio de animación y deja el agente listo en Claude Code. Puedes correrlo varias veces sin problema, y con `./install.sh --yes` no te pregunta nada. Al terminar, reinicia Claude Code.
 
@@ -148,7 +158,8 @@ flowchart LR
 
 ```
 motion-architect/
-├─ install.sh                    instalador de un comando
+├─ install.sh                    instalador de un comando (macOS/Linux)
+├─ install.ps1                   instalador de un comando (Windows)
 ├─ .claude-plugin/               plugin de Claude Code
 ├─ skills/motion-architect/      el agente: método, motores de visión y diseño, criterio de animación
 ├─ agents/reference-analyst.md   subagente que analiza videos de referencia
