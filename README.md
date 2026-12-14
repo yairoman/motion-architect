@@ -18,6 +18,7 @@
 <p align="center">
   <img alt="Remotion" src="https://img.shields.io/badge/Remotion-4.0-FF5B3A?style=flat-square">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-0B0B0F?style=flat-square">
+  <img alt="Plataformas" src="https://img.shields.io/badge/macOS_·_Linux_·_Windows-0B0B0F?style=flat-square">
   <img alt="Local" src="https://img.shields.io/badge/100%25-local-7CE0C3?style=flat-square">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square">
 </p>
@@ -50,32 +51,62 @@ Todo corre **en tu computadora**: el render, el análisis de videos y el preview
 
 ## Instalación
 
-**Requisitos:** macOS, Linux o Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp y Python 3. El instalador revisa todo y, en macOS, ofrece instalar con Homebrew lo que falte.
+**Requisitos:** macOS, Linux o Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp y Python 3. El instalador revisa todo y ofrece instalar lo que falte (Homebrew en macOS, winget en Windows).
+
+> Este repo es un fork de [soyenriquerocha/motion-architect](https://github.com/soyenriquerocha/motion-architect) que agrega soporte para Windows nativo. En macOS y Linux funciona igual que el original.
+
+### macOS y Linux
 
 ```bash
-git clone https://github.com/soyenriquerocha/motion-architect.git
+git clone https://github.com/yairoman/motion-architect.git
 cd motion-architect
 ./install.sh
 ```
 
-**Windows** (PowerShell; el instalador ofrece instalar con winget lo que falte):
+Puedes correrlo varias veces sin problema, y con `./install.sh --yes` no te pregunta nada.
+
+### Windows
+
+En PowerShell (Windows PowerShell 5.1 o PowerShell 7), sin permisos de administrador:
 
 ```powershell
-git clone https://github.com/soyenriquerocha/motion-architect.git
+git clone https://github.com/yairoman/motion-architect.git
 cd motion-architect
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Con `-Yes` no pregunta nada y con `-NoSkills` solo prepara dependencias y estudio. Si clonas fuera de `%USERPROFILE%\motion-architect`, el instalador guarda la ruta en la variable de usuario `MOTION_ARCHITECT_HOME`. Al terminar, abre una terminal nueva para que tome el PATH actualizado.
+`-ExecutionPolicy Bypass` aplica solo a esa ejecución; no cambia la política del equipo. Igual que en macOS, puedes correrlo varias veces.
 
-Eso es todo. El instalador revisa lo que falta, prepara el estudio de animación y deja el agente listo en Claude Code. Puedes correrlo varias veces sin problema, y con `./install.sh --yes` no te pregunta nada. Al terminar, reinicia Claude Code.
+| Parámetro | Qué hace |
+|---|---|
+| `-Yes` | No pregunta antes de instalar con winget |
+| `-NoSkills` | Solo dependencias y estudio de Remotion, sin registrar el agente |
 
-> **Repo privado:** mientras el repo sea privado, para clonarlo necesitas acceso en GitHub.
+Qué hace el instalador en Windows:
+
+1. Revisa Node 18+, ffmpeg, yt-dlp y Python 3, y ofrece instalar lo que falte con winget (`OpenJS.NodeJS.LTS`, `Gyan.FFmpeg`, `yt-dlp.yt-dlp`, `Python.Python.3.12`).
+2. Prepara el estudio (`npm install`) y verifica que TypeScript compile.
+3. Registra el agente en Claude Code (`/motion` y `/motion-render`).
+4. Si clonaste fuera de `%USERPROFILE%\motion-architect`, guarda la ruta en la variable de usuario `MOTION_ARCHITECT_HOME` para que el agente encuentre el estudio desde cualquier carpeta.
+
+Al terminar, **cierra la terminal y reinicia Claude Code** para que tomen el PATH y el plugin nuevos.
+
+<details>
+<summary><b>Diferencias y problemas comunes en Windows</b></summary>
+
+- **Python:** el comando es `python` (o `py -3`), no `python3`. Si `python` abre Microsoft Store, es el alias vacío de Windows: instala Python con winget o desactívalo en *Configuración → Aplicaciones → Alias de ejecución de aplicaciones*.
+- **"winget no encontrado":** instala *App Installer* desde Microsoft Store, o instala las dependencias a mano y vuelve a correr el instalador.
+- **Dependencias recién instaladas que "no aparecen":** abre una terminal nueva; el PATH solo se actualiza en sesiones nuevas.
+- **Rutas:** donde este README dice `~`, en Windows es `%USERPROFILE%` (por ejemplo `C:\Users\tu-usuario`). La llave de transcripción va en `%USERPROFILE%\.config\motion-architect\.env`.
+- **Comandos encadenados:** en Windows PowerShell 5.1 usa `;` en lugar de `&&` (`cd studio; npm run studio`).
+- **Mover la carpeta del repo:** vuelve a correr `.\install.ps1` desde la nueva ubicación para actualizar `MOTION_ARCHITECT_HOME`.
+- **WSL:** si prefieres Linux dentro de Windows, usa `./install.sh` con Claude Code instalado dentro de WSL y clona en el home de Linux, no en `/mnt/c`.
+</details>
 
 <details>
 <summary><b>Opcional: transcripción de videos sin subtítulos</b></summary>
 
-Motion Architect usa los subtítulos del video cuando existen. Para los que no tienen, puede transcribir el audio si agregas **una** de estas líneas en `~/.config/motion-architect/.env`:
+Motion Architect usa los subtítulos del video cuando existen. Para los que no tienen, puede transcribir el audio si agregas **una** de estas líneas en `~/.config/motion-architect/.env` (en Windows, `%USERPROFILE%\.config\motion-architect\.env`):
 
 ```
 GROQ_API_KEY=...
@@ -109,6 +140,9 @@ Claude va a:
 /motion anima mi logo (está en ~/Desktop/logo.svg), 5 segundos, 16:9 y 9:16
 ```
 ```
+/motion anima mi logo (está en C:\Users\yo\Desktop\logo.svg), 5 segundos, 16:9 y 9:16
+```
+```
 Mira este video https://www.instagram.com/reel/... y hazme algo con ese ritmo
 pero con mi marca. Vertical, 12 s.
 ```
@@ -127,6 +161,8 @@ pero con mi marca. Vertical, 12 s.
 ```bash
 cd studio && npm run studio     # → http://localhost:3000
 ```
+
+En Windows PowerShell: `cd studio; npm run studio`.
 
 Ahí ves cada composición en cada formato, puedes scrubbear el timeline y los cambios que hace Claude aparecen al instante.
 

@@ -30,21 +30,32 @@ Everything runs **locally**: rendering, video analysis and preview. Nothing gets
 
 ## Install
 
-Requirements: macOS, Linux or Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp, Python 3. The installer checks everything and offers Homebrew installs on macOS.
+Requirements: macOS, Linux or Windows 10/11, [Claude Code](https://claude.com/claude-code), Node 18+, ffmpeg, yt-dlp, Python 3. The installer checks everything and offers to install what is missing (Homebrew on macOS, winget on Windows).
+
+> This repo is a fork of [soyenriquerocha/motion-architect](https://github.com/soyenriquerocha/motion-architect) that adds native Windows support. macOS and Linux work the same as upstream.
+
+**macOS and Linux**
 
 ```bash
-git clone https://github.com/soyenriquerocha/motion-architect.git
+git clone https://github.com/yairoman/motion-architect.git
 cd motion-architect
 ./install.sh          # --yes for no prompts
 ```
 
-On Windows, use PowerShell instead (the installer offers winget installs for anything missing):
+**Windows** (PowerShell 5.1 or 7, no admin rights needed)
 
 ```powershell
-git clone https://github.com/soyenriquerocha/motion-architect.git
+git clone https://github.com/yairoman/motion-architect.git
 cd motion-architect
-powershell -ExecutionPolicy Bypass -File .\install.ps1    # -Yes for no prompts
+powershell -ExecutionPolicy Bypass -File .\install.ps1    # -Yes for no prompts, -NoSkills to skip the agent
 ```
+
+On Windows the installer uses winget for missing dependencies and, if the repo is not in `%USERPROFILE%\motion-architect`, stores its path in the `MOTION_ARCHITECT_HOME` user variable. Notes:
+
+- Python is `python` (or `py -3`), not `python3`.
+- `~` means `%USERPROFILE%`; the transcription key file is `%USERPROFILE%\.config\motion-architect\.env`.
+- In Windows PowerShell 5.1 chain commands with `;` instead of `&&`.
+- Open a new terminal after installing so the updated PATH is picked up.
 
 Restart Claude Code afterwards. Optional: add `GROQ_API_KEY` or `OPENAI_API_KEY` to `~/.config/motion-architect/.env` to transcribe videos without captions.
 
